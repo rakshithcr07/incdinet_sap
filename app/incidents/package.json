@@ -1,0 +1,36 @@
+{
+  "name": "incident-management",
+  "version": "1.0.0",
+  "description": "SAP CAP Incident Management Application",
+  "private": true,
+  "scripts": {
+    "start": "cds watch",
+    "test": "npm test"
+  },
+  "dependencies": {
+    "@sap/cds": "^9.7.1",
+    "@cap-js/hana": "^2",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@sap/cds-dk": "^9",
+    "@sap/ux-ui5-tooling": "^1.20.3",
+    "@ui5/cli": "^4",
+    "ui5-task-zipper": "^3"
+  },
+  "cds": {
+    "requires": {
+      "auth": {
+        "kind": "xsuaa"
+      },
+      "html5-repo": true
+    },
+    "build": {
+      "target": "gen",
+      "tasks": [
+        { "for": "nodejs", "src": "srv" },
+        { "for": "hana", "src": "db" }
+      ]
+    }
+  }
+}
